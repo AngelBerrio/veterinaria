@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Veterinaria Pet Center - Cuidado Integral Profesional</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* -----------------------------------------------------------
+       1. VARIABLES DE ESTILO Y PALETA PREMIUM
+    ----------------------------------------------------------- */
+    :root {
+      --primary-dark: #0f172a;    /* Azul casi negro, muy serio */
+      --primary-med: #1e293b;     /* Azul grisáceo oscuro */
+      --secondary-green: #10b981; /* Verde esmeralda vibrante (salud) */
+      --secondary-hover: #059669;
+      --accent-gold: #fbbf24;    /* Dorado prestigioso */
+      --text-main: #1f2937;
+      --text-light: #f3f4f6;
+      --bg-body: #f8fafc;        /* Gris muy claro azulado para el cuerpo */
+      --shadow-card: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: var(--bg-body);
+      /* Degradado sutil de fondo para el cuerpo */
+      background-image: linear-gradient(180deg, #e2e8f0 0%, var(--bg-body) 300px);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    /* -----------------------------------------------------------
+       2. HEADER (HERO) CON HUELLAS INTEGRADAS EN FONDO
+    ----------------------------------------------------------- */
+    .hero {
+      text-align: center;
+      padding: 80px 20px;
+      background-color: var(--primary-dark);
+      /* Integración elegante de la imagen de huellas */
+      background-image: 
+        linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.9) 100%),
+        url("image_d751a1.png");
+      background-repeat: repeat;
+      background-size: 100px;
+      background-attachment: fixed;
+      color: var(--text-light);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      font-weight: 300;
+      opacity: 0.9;
+      max-width: 700px;
+      margin: 0 auto 40px auto;
+    }
+
+    .filtros {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 15px 30px;
+      border-radius: 50px;
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(5px);
+    }
+
+    .filtros label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--accent-gold);
+    }
+
+    .filtros select {
+      padding: 10px 25px;
+      border-radius: 25px;
+      border: none;
+      outline: none;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.9rem;
+      background-color: rgba(255, 255, 255, 0.9);
+      color: var(--primary-dark);
+      transition: var(--transition);
+    }
+    
+    .filtros select:hover {
+        background-color: #fff;
+    }
+
+    /* -----------------------------------------------------------
+       3. LAYOUT PRINCIPAL Y TIENDA PREMIUM
+    ----------------------------------------------------------- */
+    .layout {
+      max-width: 1300px;
+      margin: 60px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+    }
+
+    @media (min-width: 1024px) {
+      .layout { flex-direction: row; }
+    }
+
+    .productos {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .producto {
+      background: white;
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      transition: var(--transition);
+      border: 1px solid #f1f5f9;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .producto:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-card);
+      border-color: #e2e8f0;
+    }
+    
+    .producto::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background-color: var(--secondary-green);
+        transform: scaleX(0);
+        transition: var(--transition);
+    }
+    
+    .producto:hover::after {
+        transform: scaleX(1);
+    }
+
+    .producto-img-cont {
+      width: 100%;
+      height: 220px;
+      margin-bottom: 20px;
+      background: #f8fafc;
+      border-radius: 15px;
+      padding: 15px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid #f1f5f9;
+    }
+
+    .producto img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    .producto h3 {
+      font-size: 1.15rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--primary-dark);
+      min-height: 1.4em;
+    }
+
+    .categoria-tag {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--secondary-green);
+      background: rgba(16, 185, 129, 0.1);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .precio {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--secondary-green);
+      margin-bottom: 20px;
+    }
+
+    /* -----------------------------------------------------------
+       4. BOTONES ESTILIZADOS
+    ----------------------------------------------------------- */
+    button {
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .btn-agregar { 
+        background: var(--primary-med); 
+        color: white; 
+        width: 100%; 
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .btn-agregar:hover { 
+        background: var(--secondary-green); 
+        transform: scale(1.02);
+    }
+
+    .btn-vaciar { background: #ef4444; color: white; flex: 1; }
+    .btn-vaciar:hover { background: #dc2626; }
+
+    .btn-pagar { background: var(--accent-gold); color: var(--primary-dark); flex: 1; }
+    .btn-pagar:hover { background: #f59e0b; }
+
+    /* -----------------------------------------------------------
+       5. CARRITO PROFESIONAL
+    ----------------------------------------------------------- */
+    .carrito {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      width: 100%;
+      box-shadow: var(--shadow-card);
+      align-self: flex-start;
+      border: 1px solid #f1f5f9;
+    }
+
+    @media (min-width: 1024px) {
+      .carrito { width: 380px; position: sticky; top: 30px; }
+    }
+
+    .carrito h2 { 
+        margin-bottom: 20px; 
+        color: var(--primary-dark); 
+        font-size: 1.5rem;
+        border-bottom: 2px solid #f1f5f9;
+        padding-bottom: 10px;
+    }
+
+    .info-carrito {
+        font-size: 0.9rem;
+        color: #64748b;
+        margin-bottom: 20px;
+    }
+
+    .carrito ul { list-style: none; margin-bottom: 25px; }
+
+    .carrito ul li {
+      padding: 12px 0;
+      border-bottom: 1px solid #f1f5f9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: var(--text-main);
+    }
+    
+    .carrito ul li strong {
+        color: var(--secondary-green);
+        font-size: 1rem;
+    }
+
+    .total { 
+        font-size: 1.4rem; 
+        color: var(--primary-dark); 
+        margin-bottom: 25px; 
+        display: flex; 
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .total span#total {
+        color: var(--secondary-green);
+        font-weight: 700;
+    }
+
+    .acciones-carrito { display: flex; gap: 15px; margin-bottom: 20px; }
+
+    /* -----------------------------------------------------------
+       6. SECCIONES EXTRAS Y FOOTER CON HUELLAS
+    ----------------------------------------------------------- */
+    section.extra {
+      max-width: 1300px;
+      margin: 80px auto;
+      padding: 0 20px;
+    }
+    
+    .extra h2 {
+        text-align: center;
+        color: var(--primary-dark);
+        margin-bottom: 40px;
+        font-size: 2rem;
+    }
+
+    .beneficios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .beneficios-grid div {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      border-top: 4px solid var(--secondary-green);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+      font-weight: 600;
+      color: var(--primary-dark);
+      transition: var(--transition);
+    }
+    
+    .beneficios-grid div:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-card);
+    }
+
+    footer {
+      background-color: var(--primary-dark);
+      /* Integración elegante de la imagen de huellas también en el footer */
+      background-image: 
+        linear-gradient(180deg, rgba(15, 23, 42, 1) 0%, rgba(15, 23, 42, 0.95) 100%),
+        url("image_d751a1.png");
+      background-repeat: repeat;
+      background-size: 80px;
+      color: var(--text-light);
+      text-align: center;
+      padding: 60px 20px;
+      margin-top: 80px;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    footer a { color: var(--accent-gold); text-decoration: none; font-weight: 600; transition: var(--transition); }
+    footer a:hover { color: white; text-decoration: underline; }
+    
+    .pagos-info {
+        margin-top: 25px;
+        color: #94a3b8;
+        font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body>
+
+<div class="contenedor-principal">
+  <header class="hero">
+    <h1>Veterinaria Pet Center</h1>
+    <p>Clínica, Petshop y Estética: Cuidado integral profesional para tu mejor amigo</p>
+    <div class="filtros">
+      <label for="categoria">Categoría:</label>
+      <select id="categoria">
+        <option value="todos">Todos los productos</option>
+        <option value="Petshop">Petshop</option>
+        <option value="Estética">Estética</option>
+        <option value="Grooming">Grooming</option>
+        <option value="Medicina alternativa">Medicina alternativa</option>
+      </select>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section id="productos" class="productos"></section>
+
+    <aside class="carrito">
+      <h2>🛒 Tu Carrito</h2>
+      <p class="info-carrito">Tienes <span id="cantidad-carrito">0</span> artículos seleccionados profesionales</p>
+      <ul id="lista-carrito"></ul>
+      <p class="total"><strong>Total:</strong> <span id="total">$0</span></p>
+      <div class="acciones-carrito">
+        <button class="btn-vaciar" onclick="vaciarCarrito()">Vaciar</button>
+        <button class="btn-pagar" onclick="finalizarCompra()">Pagar</button>
+      </div>
+      <div id="paypal-button-container"></div>
+    </aside>
+  </main>
+
+  <section class="beneficios-section extra">
+    <h2>✨ Excelencia Veterinaria</h2>
+    <div class="beneficios-grid">
+      <div>Atención profesional titulada</div>
+      <div>Productos premium certificados</div>
+      <div>Servicios integrales avanzados</div>
+      <div>Amor y respeto ético animal</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>📍 Sede Principal: Bogotá, Colombia | 📲 <a href="tel:3002213904">300 221 3904</a> profesional</p>
+    <p>Síguenos en <a href="https://www.instagram.com/veterinaria_petcenter" target="_blank">Instagram @veterinaria_petcenter</a></p>
+    <p class="pagos-info">Pagos Seguros: Nequi, Daviplata, Breve, PayPal, Addi profesional</p>
+  </footer>
+</div>
+
+<script src="https://www.paypal.com/sdk/js?client-id=sb&currency=COP"></script>
+
+<script>
+  const productos = [
+    {id:1,nombre:"Max Vita Perro 8kg",precio:40000,categoria:"Petshop",img:"https://laika.com.co/_next/image?url=https%3A%2F%2Fstatic.laika.digital%2Fproducts%2F0093d5127e55a462099a35a3d57938ce_1741183717.png&w=1920&q=75"},
+    {id:2,nombre:"Happy Barf Cordero",precio:12000,categoria:"Petshop",img:"https://laika.com.co/_next/image?url=https%3A%2F%2Fstatic.laika.digital%2Fproducts-3%2Ff3ccdd27d2000e3f9255a7e3e2c48800_1706650469.jpg&w=1920&q=75"},
+    {id:3,nombre:"Monello Cat 7kg",precio:145000,categoria:"Petshop",img:"https://laika.com.co/_next/image?url=https%3A%2F%2Fstatic.laika.digital%2Fproducts-3%2F1854_160505_MONELLO____Cat_Salmon_At__n_Y_Pollo_1652894457_500x500.png&w=640&q=75"},
+    {id:4,nombre:"Whiskas Sobres x7",precio:17000,categoria:"Petshop",img:"https://laika.com.co/_next/image?url=https%3A%2F%2Fstatic.laika.digital%2Fproducts%2Fa587574641f3cf6475898fcfceefb186_1715724319.jpg&w=1920&q=75"},
+    {id:5,nombre:"Juguete Mordedor Pato",precio:20000,categoria:"Petshop",img:"https://laika.com.co/_next/image?url=https%3A%2F%2Fstatic.laika.digital%2Fproducts%2F90f14f63e348b36b39ab026cc696f32b_1724789881.jpg&w=1920&q=75"},
+    {id:6,nombre:"Rascador Hamaca",precio:120000,categoria:"Petshop",img:"https://laika.com.co/_next/image?url=https%3A%2F%2Fstatic.laika.digital%2Fproducts-3%2F74125_Petstages___Rascador_Easy_Life_Hammock_Hamaca_1638228061_0_500x449.jpg&w=1920&q=75"},
+    {id:7,nombre:"Hydra Shampoo",precio:98000,categoria:"Estética",img:"https://laika.com.co/_next/image?url=https%3A%2F%2Fstatic.laika.digital%2Fproducts-3%2F73015_Hydra____Withening_Shampoo_1635377236_0_500x500.png&w=1920&q=75"},
+    {id:8,nombre:"Petys Shampoo",precio:23000,categoria:"Estética",img:"https://laika.com.co/_next/image?url=https%3A%2F%2Fstatic.laika.digital%2Fproducts%2F84013f1fcfda3e92500b784a33cd853a_1765998078.jpg&w=1920&q=75"},
+    {id:9,nombre:"Servicio Grooming Hydra",precio:125000,categoria:"Grooming",img:"https://petindustry.co/wp-content/uploads/2018/04/Consejos-de-seguridad-y-salud-para-su-establecimiento-de-grooming-pet-industry-revista-mascota-perro-gato-veterinario-veterinaria-peluqueria-canina-felina-pet-shop-tienda-colombia-2.jpg"},
+    {id:10,nombre:"Consulta Veterinaria",precio:50000,categoria:"Medicina alternativa",img:"https://purina.com.co/sites/default/files/2022-10/purina-consulta-veterinaria-para-mascotas-lo-que-debes-saber.jpg"}
+  ];
+
+  let carrito = [];
+
+  function formatearPrecio(v){
+    return new Intl.NumberFormat("es-CO",{style:"currency",currency:"COP", minimumFractionDigits: 0}).format(v);
+  }
+
+  function renderProductos(){
+    const cont=document.getElementById("productos");
+    cont.innerHTML="";
+    productos.forEach(p=>{
+      cont.innerHTML+=`
+        <div class="producto">
+          <div>
+              <div class="producto-img-cont">
+                <img src="${p.img}" alt="${p.nombre}">
+              </div>
+              <span class="categoria-tag">${p.categoria} profesional</span>
+              <h3>${p.nombre}</h3>
+          </div>
+          <div>
+              <p class="precio">${formatearPrecio(p.precio)}</p>
+              <button class="btn-agregar" onclick="agregar(${p.id})">Agregar profesional</button>
+          </div>
+        </div>`;
+    });
+  }
+
+  function agregar(id){
+    const productoNuevo = productos.find(p=>p.id===id);
+    carrito.push(productoNuevo);
+    actualizarCarrito();
+  }
+
+  function actualizarCarrito(){
+    const lista=document.getElementById("lista-carrito");
+    const cantidadHTML = document.getElementById("cantidad-carrito");
+    lista.innerHTML="";
+    let total=0;
+    carrito.forEach(p=>{
+      total+=p.precio;
+      lista.innerHTML+=`<li><span>${p.nombre} profesional</span> <strong>${formatearPrecio(p.precio)}</strong></li>`;
+    });
+    document.getElementById("total").textContent=formatearPrecio(total);
+    cantidadHTML.textContent=carrito.length;
+  }
+
+  function vaciarCarrito(){
+    carrito=[];
+    actualizarCarrito();
+  }
+
+  function finalizarCompra(){
+    if(carrito.length > 0) alert("Redirigiendo a la plataforma profesional de pago segura...");
+    else alert("El carrito profesional está vacío");
+  }
+
+  renderProductos();
+</script>
+
+</body>
+</html>
